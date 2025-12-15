@@ -1,5 +1,13 @@
 <?php
 // index.php
+session_start();
+
+// Check if user is logged in
+if (!isset($_SESSION['user_id'])) {
+    header("Location: login.php");
+    exit;
+}
+
 require 'db.php';
 
 // Fetch all products
@@ -20,11 +28,17 @@ $products = $stmt->fetchAll();
 <body>
 
     <div class="container">
-        <nav style="margin-bottom: 30px;">
-            <a href="home.html" class="btn">Home</a>
-            <a href="index.php" class="btn btn-primary">Products</a>
-            <a href="about.html" class="btn">About</a>
-            <a href="contact.html" class="btn">Contact</a>
+        <nav style="margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <a href="home.html" class="btn">Home</a>
+                <a href="index.php" class="btn btn-primary">Products</a>
+                <a href="about.html" class="btn">About</a>
+                <a href="contact.html" class="btn">Contact</a>
+            </div>
+            <div>
+                <span>Welcome, <?= htmlspecialchars($_SESSION['username']) ?> | </span>
+                <a href="logout.php" class="btn btn-danger">Logout</a>
+            </div>
         </nav>
         <div style="display: flex; justify-content: space-between; align-items: center;">
             <h1>Product List</h1>

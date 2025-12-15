@@ -22,6 +22,16 @@ try {
     )";
     $pdo->exec($query);
 
+    // Create users table if it does not exist
+    $query = "CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        username TEXT UNIQUE NOT NULL,
+        password TEXT NOT NULL,
+        email TEXT,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    )";
+    $pdo->exec($query);
+
 } catch (PDOException $e) {
     echo "Connection failed: " . $e->getMessage();
     exit;
