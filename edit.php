@@ -52,6 +52,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
 
     <div class="container">
+        <nav style="margin-bottom: 30px;">
+            <a href="home.html" class="btn">Home</a>
+            <a href="index.php" class="btn btn-primary">Products</a>
+            <a href="about.html" class="btn">About</a>
+            <a href="contact.html" class="btn">Contact</a>
+        </nav>
         <a href="index.php" class="btn btn-back">&larr; Back to List</a>
         <h1>Edit Product</h1>
 

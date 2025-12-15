@@ -20,6 +20,12 @@ $products = $stmt->fetchAll();
 <body>
 
     <div class="container">
+        <nav style="margin-bottom: 30px;">
+            <a href="home.html" class="btn">Home</a>
+            <a href="index.php" class="btn btn-primary">Products</a>
+            <a href="about.html" class="btn">About</a>
+            <a href="contact.html" class="btn">Contact</a>
+        </nav>
         <div style="display: flex; justify-content: space-between; align-items: center;">
             <h1>Product List</h1>
             <a href="create.php" class="btn btn-primary">+ New Product</a>
